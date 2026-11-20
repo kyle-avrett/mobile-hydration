@@ -20,6 +20,10 @@ RUN pnpm build
 
 FROM base AS runner
 
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends wget \
+    && rm -rf /var/lib/apt/lists/*
+
 ENV NODE_ENV=production \
     HOSTNAME=0.0.0.0 \
     PORT=3000
