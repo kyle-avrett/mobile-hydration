@@ -63,12 +63,12 @@ jobs:
                   tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
 
             - name: Deploy
-              run: curl ${{ DOKPLOY_WEBHOOK }}
+              run: curl "${{ secrets.DOKPLOY_WEBHOOK }}"
 
             - name: Post Slack Notification
               uses: slackapi/slack-github-action@v4.0.0
               with:
-                  webhook: ${{ SLACK_WEBHOOK }}
+                  webhook: ${{ secrets.SLACK_WEBHOOK }}
                   webhook-type: incoming-webhook
                   payload: |
                       {
