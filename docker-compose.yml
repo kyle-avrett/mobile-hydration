@@ -1,0 +1,11 @@
+services:
+    app:
+        image: ghcr.io/upsurge-consulting/atlas:latest
+        restart: always
+        pull_policy: always
+        env_file: .env
+        healthcheck:
+            test: ["CMD", "wget", "-qO-", "http://localhost:3000"]
+            interval: 5s
+            timeout: 5s
+            retries: 5

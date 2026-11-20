@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: "Digital Atlas",
-    description: "A digital atlas to map out your digital infrastructure",
+    title: "Atlas",
+    description: "An atlas to map out your digital infrastructure",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

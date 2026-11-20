@@ -1,0 +1,16 @@
+.git
+.github
+.next
+node_modules
+.env*
+!.env.example
+*.pem
+*.key
+*.log
+*.tsbuildinfo
+coverage
+dist
+AGENTS.md
+Dockerfile
+docker-compose*.yml
+docker-compose*.yaml
