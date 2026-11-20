@@ -2,6 +2,8 @@
 .github
 .next
 node_modules
+bootstrap.http
+data
 .env*
 !.env.example
 *.pem

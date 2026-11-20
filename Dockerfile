@@ -16,7 +16,9 @@ FROM dependencies AS builder
 
 COPY . .
 
-RUN pnpm build
+RUN BETTER_AUTH_SECRET="$(node -p 'require("node:crypto").randomBytes(32).toString("hex")')" \
+    DATABASE_PATH=:memory: \
+    pnpm build
 
 FROM base AS runner
 
@@ -26,11 +28,14 @@ RUN apt-get update \
 
 ENV NODE_ENV=production \
     HOSTNAME=0.0.0.0 \
-    PORT=3000
+    PORT=3000 \
+    DATABASE_PATH=/app/data/database.sqlite
 
 COPY --from=builder --chown=node:node /app/.next/standalone ./
 COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 COPY --from=builder --chown=node:node /app/public ./public
+
+RUN mkdir -p /app/data && chown node:node /app/data
 
 USER node
 
