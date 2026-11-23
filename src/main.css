@@ -1,1 +1,6 @@
 @import 'tailwindcss';
+
+body {
+    background-color: #fafafa;
+    background-image: url('./assets/grid.svg');
+}

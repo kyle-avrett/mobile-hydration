@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+    <g fill="none" stroke-width="1">
+        <path stroke="#e5e5e5" stroke-dasharray="1 3"
+            d="M16 0v160M48 0v160M80 0v160M112 0v160M144 0v160
+               M0 16h160M0 48h160M0 80h160M0 112h160M0 144h160" />
+        <path stroke="#e5e5e5"
+            d="M32 0v160M64 0v160M96 0v160M128 0v160
+               M0 32h160M0 64h160M0 96h160M0 128h160" />
+        <path stroke="#d5d5d5" d="M0 160V0h160" />
+    </g>
+</svg>
