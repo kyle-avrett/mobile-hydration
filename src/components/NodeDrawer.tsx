@@ -39,7 +39,7 @@ export default function NodeDrawer({ node, markdown, onClose }: NodeDrawerProps)
             aria-modal={false}
             aria-labelledby="node-drawer-title"
             className="fixed inset-y-0 right-0 z-10 flex w-full flex-col border-l
-                border-gray-200 bg-white shadow-xl md:w-[28rem]"
+                border-gray-200 bg-white shadow-xl md:static md:w-[28rem] md:shrink-0"
         >
             <div
                 className="flex items-center justify-between gap-4 border-b

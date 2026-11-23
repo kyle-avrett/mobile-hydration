@@ -5,10 +5,11 @@ import type { Node as NodeData } from '~/data/map'
 interface NodeProps {
     node: NodeData
     selected: boolean
+    dimmed: boolean
     onClick: MouseEventHandler<HTMLButtonElement>
 }
 
-export default function Node({ node, selected, onClick }: NodeProps) {
+export default function Node({ node, selected, dimmed, onClick }: NodeProps) {
     return (
         <button
             type="button"
@@ -21,8 +22,13 @@ export default function Node({ node, selected, onClick }: NodeProps) {
                 focus-visible:outline-offset-2 focus-visible:outline-blue-600
                 ${selected ? 'border-blue-600 ring-1 ring-blue-600' : 'border-gray-200'}`}
         >
-            <img src={node.icon} alt="" className="h-6 w-6 shrink-0 object-contain" />
-            <span>{node.name}</span>
+            <span
+                className={`flex items-center gap-3 transition-opacity
+                    ${dimmed ? 'opacity-30 grayscale' : ''}`}
+            >
+                <img src={node.icon} alt="" className="h-6 w-6 shrink-0 object-contain" />
+                <span>{node.name}</span>
+            </span>
         </button>
     )
 }
