@@ -1,0 +1,7 @@
+{
+    "$schema": "./node_modules/oxfmt/configuration_schema.json",
+    "printWidth": 95,
+    "tabWidth": 4,
+    "singleQuote": true,
+    "semi": false
+}

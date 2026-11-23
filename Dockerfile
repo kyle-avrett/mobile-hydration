@@ -1,44 +1,26 @@
-FROM node:24-bookworm-slim AS base
+FROM node:24-alpine AS build
 
 WORKDIR /app
 
-ENV NEXT_TELEMETRY_DISABLED=1
-
-FROM base AS dependencies
-
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-
-RUN npm install --global "$(node -p 'require("./package.json").packageManager')"
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
-    pnpm install --frozen-lockfile --store-dir=/pnpm/store
-
-FROM dependencies AS builder
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
 
 COPY . .
+RUN npm run build
 
-RUN BETTER_AUTH_SECRET="$(node -p 'require("node:crypto").randomBytes(32).toString("hex")')" \
-    DATABASE_PATH=:memory: \
-    pnpm build
+FROM nginx:stable-alpine AS runtime
 
-FROM base AS runner
+COPY nginx.conf /etc/nginx/nginx.conf
+COPY --from=build /app/dist /usr/share/nginx/html
 
-RUN apt-get update \
-    && apt-get install --yes --no-install-recommends wget \
-    && rm -rf /var/lib/apt/lists/*
+USER nginx
 
-ENV NODE_ENV=production \
-    HOSTNAME=0.0.0.0 \
-    PORT=3000 \
-    DATABASE_PATH=/app/data/database.sqlite
+EXPOSE 8080
 
-COPY --from=builder --chown=node:node /app/.next/standalone ./
-COPY --from=builder --chown=node:node /app/.next/static ./.next/static
-COPY --from=builder --chown=node:node /app/public ./public
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1
 
-RUN mkdir -p /app/data && chown node:node /app/data
+STOPSIGNAL SIGQUIT
 
-USER node
-
-EXPOSE 3000
-
-CMD ["node", "server.js"]
+ENTRYPOINT ["nginx"]
+CMD ["-g", "daemon off;"]
