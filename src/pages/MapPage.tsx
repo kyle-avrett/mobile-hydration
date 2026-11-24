@@ -30,7 +30,7 @@ export default function MapPage() {
                             node={node}
                             selected={selectedNode?.id === node.id}
                             dimmed={matches !== null && !matches.has(node.id)}
-                            onClick={(event) => selectNode(node, event.currentTarget)}
+                            onClick={() => selectNode(node)}
                         />
                     ))}
                 </div>
@@ -38,13 +38,11 @@ export default function MapPage() {
             <div className="absolute inset-x-4 bottom-4 mx-auto max-w-sm">
                 <input
                     type="search"
-                    aria-label="Search nodes"
                     placeholder="Search nodes…"
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     className="w-full rounded-lg border border-gray-200 bg-white px-4 py-3
-                        shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2
-                        focus-visible:outline-blue-600"
+                        shadow-lg"
                 />
             </div>
         </div>
