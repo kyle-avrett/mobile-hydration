@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router'
+import { NavLink, Outlet } from 'react-router'
 
 import NodeDrawer from '~/components/NodeDrawer'
 import { markdown as markdownFiles } from '~/data/markdown'
@@ -11,18 +11,12 @@ export interface Context {
 }
 
 export default function Layout() {
-    const { pathname } = useLocation()
-
-    return <Viewport key={pathname} />
-}
-
-function Viewport() {
     const [selectedNode, setSelectedNode] = useState<Node | null>(null)
     const markdown = selectedNode ? markdownFiles[selectedNode.id] : undefined
 
     return (
-        <div className="flex h-dvh overflow-hidden">
-            <main className="flex min-w-0 flex-1 flex-col">
+        <div className="flex h-dvh flex-col overflow-hidden md:flex-row">
+            <main className="flex min-h-0 min-w-0 flex-1 flex-col">
                 <header className="flex shrink-0 justify-center p-4">
                     <nav className="flex rounded-lg border border-gray-200 bg-white p-1">
                         {[
@@ -57,13 +51,7 @@ function Viewport() {
                     />
                 </div>
             </main>
-            {selectedNode && (
-                <NodeDrawer
-                    node={selectedNode}
-                    markdown={markdown}
-                    onClose={() => setSelectedNode(null)}
-                />
-            )}
+            <NodeDrawer node={selectedNode} markdown={markdown} />
         </div>
     )
 }
