@@ -1,7 +1,10 @@
+import { useState } from 'react'
+import type { CSSProperties } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
 import xIcon from '~/assets/x.svg'
+import NodeDrawerResizeHandle from '~/components/NodeDrawerResizeHandle'
 
 import styles from './NodeDrawer.module.css'
 
@@ -14,12 +17,22 @@ interface NodeDrawerProps {
 }
 
 export default function NodeDrawer({ node, markdown, onClear }: NodeDrawerProps) {
+    const [width, setWidth] = useState<number | null>(null)
+    const [height, setHeight] = useState<number | null>(null)
+
     return (
         <aside
-            className={`${node ? 'flex' : 'hidden'} h-1/2 min-h-0 w-full shrink-0 flex-col
-                border-t-2 border-stone-200 bg-white md:flex md:h-auto md:w-[28rem]
-                md:border-t-0 md:border-l-2`}
+            className={`${styles.drawer} ${node ? 'flex' : 'hidden'} relative min-h-0
+                w-full shrink-0 flex-col border-t-2 border-stone-200 bg-white
+                md:flex md:border-t-0 md:border-l-2`}
+            style={
+                {
+                    '--drawer-width': width === null ? undefined : `${width}px`,
+                    '--drawer-height': height === null ? undefined : `${height}px`,
+                } as CSSProperties
+            }
         >
+            <NodeDrawerResizeHandle onWidthChange={setWidth} onHeightChange={setHeight} />
             {node ? (
                 <>
                     <div

@@ -1,3 +1,14 @@
+.drawer {
+    height: min(75%, max(12rem, var(--drawer-height, 50%)));
+}
+
+@media (min-width: 48rem) {
+    .drawer {
+        width: clamp(16rem, var(--drawer-width, 28rem), 70%);
+        height: auto;
+    }
+}
+
 .markdownContent {
     line-height: 1.65;
     overflow-wrap: anywhere;
