@@ -1,3 +1,11 @@
+---
+id: links
+icon: shlink
+name: Links
+order: 25
+integrations: []
+---
+
 # Links
 
 ## Links

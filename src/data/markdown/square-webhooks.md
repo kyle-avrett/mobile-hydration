@@ -1,3 +1,12 @@
+---
+id: square-webhooks
+icon: square
+name: Square Webhooks
+order: 14
+integrations:
+  - automation
+---
+
 # Square Webhooks
 
 ## Links

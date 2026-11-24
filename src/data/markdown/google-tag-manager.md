@@ -1,3 +1,13 @@
+---
+id: google-tag-manager
+icon: google-tag-manager
+name: Google Tag Manager
+order: 3
+integrations:
+  - google-ads
+  - website
+---
+
 # Google Tag Manager
 
 ## Links

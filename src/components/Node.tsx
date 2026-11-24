@@ -1,6 +1,6 @@
 import type { MouseEventHandler } from 'react'
 
-import type { Node as NodeData } from '~/data/map'
+import type { Node as NodeData } from '~/data/markdown'
 
 interface NodeProps {
     node: NodeData

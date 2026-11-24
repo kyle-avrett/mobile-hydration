@@ -1,3 +1,13 @@
+---
+id: google-cloud
+icon: google-cloud
+name: Google Cloud
+order: 6
+integrations:
+  - website
+  - google-drive
+---
+
 # Google Cloud
 
 ## Links

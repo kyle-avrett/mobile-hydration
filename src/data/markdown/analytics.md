@@ -1,3 +1,12 @@
+---
+id: analytics
+icon: umami
+name: Analytics
+order: 19
+integrations:
+  - website
+---
+
 # Analytics
 
 ## Links

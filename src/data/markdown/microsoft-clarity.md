@@ -1,3 +1,12 @@
+---
+id: microsoft-clarity
+icon: microsoft-clarity
+name: Microsoft Clarity
+order: 8
+integrations:
+  - website
+---
+
 # Microsoft Clarity
 
 ## Links

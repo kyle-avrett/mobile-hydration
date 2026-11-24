@@ -1,3 +1,12 @@
+---
+id: google-ads
+icon: google-ads
+name: Google Ads
+order: 5
+integrations:
+  - google-tag-manager
+---
+
 # Google Ads
 
 ## Links

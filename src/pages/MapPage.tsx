@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useOutletContext } from 'react-router'
 
 import Node from '~/components/Node'
-import nodes from '~/data/map'
+import nodes from '~/data/markdown'
 import type { AtlasContext } from '~/layouts/AtlasLayout'
 
 const search = new Fuse(nodes, {

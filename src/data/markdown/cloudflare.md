@@ -1,3 +1,14 @@
+---
+id: cloudflare
+icon: cloudflare
+name: Cloudflare
+order: 1
+integrations:
+  - infrastructure
+  - website
+  - github
+---
+
 # Cloudflare
 
 ## Links

@@ -1,3 +1,12 @@
+---
+id: telzio
+icon: telzio
+name: Telzio
+order: 9
+integrations:
+  - automation
+---
+
 # Telzio
 
 ## Links

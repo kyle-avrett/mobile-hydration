@@ -1,3 +1,24 @@
+---
+id: infrastructure
+icon: coolify
+name: Infrastructure
+order: 18
+integrations:
+  - cloudflare
+  - analytics
+  - auth
+  - automation
+  - change-detection
+  - files
+  - gps
+  - links
+  - ssh
+  - status
+  - system
+  - tasks
+  - tracker
+---
+
 # Infrastructure
 
 ## Links

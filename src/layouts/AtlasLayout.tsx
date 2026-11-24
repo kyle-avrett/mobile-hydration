@@ -2,13 +2,8 @@ import { useCallback, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 
 import NodeDrawer from '~/components/NodeDrawer'
-import type { Node } from '~/data/map'
-
-const markdownFiles = import.meta.glob<string>('/src/data/markdown/*.md', {
-    query: '?raw',
-    import: 'default',
-    eager: true,
-})
+import { markdown as markdownFiles } from '~/data/markdown'
+import type { Node } from '~/data/markdown'
 
 export interface AtlasContext {
     selectedNode: Node | null
@@ -37,9 +32,7 @@ function AtlasViewport() {
         setSelectedNode(node)
     }
 
-    const markdown = selectedNode
-        ? markdownFiles[`/src/data/markdown/${selectedNode.id}.md`]
-        : undefined
+    const markdown = selectedNode ? markdownFiles[selectedNode.id] : undefined
 
     return (
         <div className="flex h-dvh overflow-hidden">

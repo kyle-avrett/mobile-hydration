@@ -3,5 +3,13 @@
     "printWidth": 95,
     "tabWidth": 4,
     "singleQuote": true,
-    "semi": false
+    "semi": false,
+    "overrides": [
+        {
+            "files": ["**/*.md"],
+            "options": {
+                "tabWidth": 2
+            }
+        }
+    ]
 }

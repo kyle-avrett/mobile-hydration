@@ -1,3 +1,13 @@
+---
+id: discord
+icon: discord
+name: Discord
+order: 11
+integrations:
+  - automation
+  - discord-bot
+---
+
 # Discord
 
 ## Links

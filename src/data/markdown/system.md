@@ -1,3 +1,13 @@
+---
+id: system
+icon: beszel
+name: System
+order: 28
+integrations:
+  - automation
+  - shop-server
+---
+
 # System
 
 ## Links

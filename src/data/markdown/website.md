@@ -1,3 +1,17 @@
+---
+id: website
+icon: website
+name: Website
+order: 15
+integrations:
+  - automation
+  - analytics
+  - google-tag-manager
+  - microsoft-clarity
+  - facebook-pixel
+  - google-cloud
+---
+
 # Website
 
 ## Links

@@ -1,3 +1,12 @@
+---
+id: files
+icon: filebrowser
+name: Files
+order: 23
+integrations:
+  - shop-server
+---
+
 # Files
 
 ## Links

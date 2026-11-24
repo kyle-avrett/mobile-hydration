@@ -1,3 +1,21 @@
+---
+id: automation
+icon: n8n
+name: Automation
+order: 21
+integrations:
+  - google-drive
+  - tracker
+  - tracker-webhooks
+  - square-webhooks
+  - telzio
+  - telzio-webhooks
+  - discord
+  - change-detection
+  - status
+  - system
+---
+
 # Automation
 
 ## Links

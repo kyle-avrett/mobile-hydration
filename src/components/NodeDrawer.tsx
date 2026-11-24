@@ -4,7 +4,7 @@ import remarkGfm from 'remark-gfm'
 
 import styles from './NodeDrawer.module.css'
 
-import type { Node } from '~/data/map'
+import type { Node } from '~/data/markdown'
 
 interface NodeDrawerProps {
     node: Node
