@@ -13,8 +13,12 @@ export default function IntegrationsPage() {
 
     return (
         <div className="h-full overflow-y-auto p-4">
-            <div className="flex flex-wrap items-start gap-8">
-                {nodes.map((node) => (
+            <div
+                className={`flex flex-wrap gap-8 ${
+                    selectedNode ? 'min-h-full items-center justify-center' : 'items-start'
+                }`}
+            >
+                {(selectedNode ? [selectedNode] : nodes).map((node) => (
                     <div key={node.id} className="grid w-72 max-w-full content-start">
                         <Node
                             node={node}

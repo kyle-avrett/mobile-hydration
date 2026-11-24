@@ -30,7 +30,11 @@ export default function Layout() {
                     />
                 </div>
             </main>
-            <NodeDrawer node={selectedNode} markdown={markdown} />
+            <NodeDrawer
+                node={selectedNode}
+                markdown={markdown}
+                onClear={() => setSelectedNode(null)}
+            />
         </div>
     )
 }
