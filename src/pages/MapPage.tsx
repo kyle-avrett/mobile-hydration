@@ -4,7 +4,7 @@ import { useOutletContext } from 'react-router'
 
 import Node from '~/components/Node'
 import nodes from '~/data/markdown'
-import type { AtlasContext } from '~/layouts/AtlasLayout'
+import type { Context } from '~/layouts/Layout'
 
 const search = new Fuse(nodes, {
     keys: ['name'],
@@ -13,7 +13,7 @@ const search = new Fuse(nodes, {
 })
 
 export default function MapPage() {
-    const { selectedNode, selectNode } = useOutletContext<AtlasContext>()
+    const { selectedNode, selectNode } = useOutletContext<Context>()
     const [query, setQuery] = useState('')
 
     const matches = query.trim()

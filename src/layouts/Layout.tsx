@@ -5,18 +5,18 @@ import NodeDrawer from '~/components/NodeDrawer'
 import { markdown as markdownFiles } from '~/data/markdown'
 import type { Node } from '~/data/markdown'
 
-export interface AtlasContext {
+export interface Context {
     selectedNode: Node | null
     selectNode: (node: Node) => void
 }
 
-export default function AtlasLayout() {
+export default function Layout() {
     const { pathname } = useLocation()
 
-    return <AtlasViewport key={pathname} />
+    return <Viewport key={pathname} />
 }
 
-function AtlasViewport() {
+function Viewport() {
     const [selectedNode, setSelectedNode] = useState<Node | null>(null)
     const markdown = selectedNode ? markdownFiles[selectedNode.id] : undefined
 
@@ -52,7 +52,7 @@ function AtlasViewport() {
                             {
                                 selectedNode,
                                 selectNode: setSelectedNode,
-                            } satisfies AtlasContext
+                            } satisfies Context
                         }
                     />
                 </div>
