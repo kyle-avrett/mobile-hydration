@@ -1,5 +1,6 @@
 import cloudflare from '~/data/icons/cloudflare.svg'
 import github from '~/data/icons/github.svg'
+import facebookPixel from '~/data/icons/facebook-pixel.svg'
 import googleTagManager from '~/data/icons/google-tag-manager.svg'
 import googleAnalytics from '~/data/icons/google-analytics.svg'
 import googleAds from '~/data/icons/google-ads.svg'
@@ -106,6 +107,11 @@ export default [
         id: 'website',
         icon: website,
         name: 'Website',
+    },
+    {
+        id: 'facebook-pixel',
+        icon: facebookPixel,
+        name: 'Facebook Pixel',
     },
     {
         id: 'shop-server',
