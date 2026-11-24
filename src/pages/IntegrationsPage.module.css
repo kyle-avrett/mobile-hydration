@@ -1,0 +1,30 @@
+.child {
+    position: relative;
+    display: grid;
+    padding-top: 1rem;
+    padding-left: 2rem;
+}
+
+.child::before,
+.child::after {
+    position: absolute;
+    left: 0;
+    content: '';
+    border-color: var(--color-gray-300);
+}
+
+.child::before {
+    top: 0;
+    bottom: 0;
+    border-left-width: 1px;
+}
+
+.child::after {
+    top: calc(50% + 0.5rem);
+    width: 2rem;
+    border-top-width: 1px;
+}
+
+.child:last-child::before {
+    bottom: calc(50% - 0.5rem);
+}

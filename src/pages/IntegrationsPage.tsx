@@ -1,3 +1,43 @@
+import { useOutletContext } from 'react-router'
+
+import Node from '~/components/Node'
+import nodes, { integrations } from '~/data/markdown'
+import type { Context } from '~/layouts/Layout'
+
+import styles from './IntegrationsPage.module.css'
+
+const nodesById = Object.fromEntries(nodes.map((node) => [node.id, node]))
+
 export default function IntegrationsPage() {
-    return null
+    const { selectedNode, selectNode } = useOutletContext<Context>()
+
+    return (
+        <div className="h-full overflow-y-auto p-4">
+            <div className="flex flex-wrap items-start gap-8">
+                {nodes.map((node) => (
+                    <div key={node.id} className="grid w-72 max-w-full content-start">
+                        <Node
+                            node={node}
+                            selected={selectedNode?.id === node.id}
+                            onClick={() => selectNode(node)}
+                        />
+                        {integrations[node.id].length > 0 && (
+                            <div className="ml-6">
+                                {integrations[node.id].map((id) => (
+                                    <div key={id} className={styles.child}>
+                                        <Node
+                                            node={nodesById[id]}
+                                            selected={selectedNode?.id === id}
+                                            onClick={() => selectNode(nodesById[id])}
+                                            compact
+                                        />
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                ))}
+            </div>
+        </div>
+    )
 }
