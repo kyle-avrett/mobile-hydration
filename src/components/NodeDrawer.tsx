@@ -16,8 +16,9 @@ interface NodeDrawerProps {
 export default function NodeDrawer({ node, markdown, onClear }: NodeDrawerProps) {
     return (
         <aside
-            className="flex h-1/2 min-h-0 w-full shrink-0 flex-col border-t border-gray-200
-                bg-white md:h-auto md:w-[28rem] md:border-t-0 md:border-l"
+            className={`${node ? 'flex' : 'hidden'} h-1/2 min-h-0 w-full shrink-0 flex-col
+                border-t border-gray-200 bg-white md:flex md:h-auto md:w-[28rem]
+                md:border-t-0 md:border-l`}
         >
             {node ? (
                 <>
