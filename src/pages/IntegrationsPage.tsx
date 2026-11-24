@@ -14,8 +14,8 @@ export default function IntegrationsPage() {
     return (
         <div className="h-full overflow-y-auto p-4">
             <div
-                className={`flex flex-wrap gap-8 ${
-                    selectedNode ? 'min-h-full items-center justify-center' : 'items-start'
+                className={`flex flex-wrap gap-8 justify-center ${
+                    selectedNode && 'min-h-full items-center'
                 }`}
             >
                 {(selectedNode ? [selectedNode] : nodes).map((node) => (

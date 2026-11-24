@@ -17,22 +17,21 @@ export default function NodeDrawer({ node, markdown, onClear }: NodeDrawerProps)
     return (
         <aside
             className={`${node ? 'flex' : 'hidden'} h-1/2 min-h-0 w-full shrink-0 flex-col
-                border-t border-gray-200 bg-white md:flex md:h-auto md:w-[28rem]
-                md:border-t-0 md:border-l`}
+                border-t-2 border-stone-200 bg-white md:flex md:h-auto md:w-[28rem]
+                md:border-t-0 md:border-l-2`}
         >
             {node ? (
                 <>
                     <div
                         className="flex shrink-0 items-center justify-between gap-4
-                            border-b border-gray-200 p-4"
+                            border-b-2 border-stone-200 p-4"
                     >
                         <h2 className="text-lg font-semibold wrap-anywhere">{node.name}</h2>
                         <button
                             type="button"
                             onClick={onClear}
                             title="Clear selection"
-                            className="shrink-0 cursor-pointer rounded-lg border
-                                border-gray-200 p-2 hover:bg-gray-50"
+                            className="shrink-0 cursor-pointer rounded-lg border border-gray-200 p-2"
                         >
                             <img src={xIcon} className="h-5 w-5" />
                         </button>

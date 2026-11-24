@@ -12,10 +12,13 @@ export default function Node({ node, selected, onClick, compact = false }: NodeP
         <button
             type="button"
             onClick={onClick}
-            className={`flex cursor-pointer items-center rounded-lg border
-                bg-white text-left hover:bg-gray-50
+            className={`flex cursor-pointer items-center rounded-lg border-2 bg-white text-left
                 ${compact ? 'p-3 text-sm' : 'p-4'}
-                ${selected ? 'border-blue-600 ring-1 ring-blue-600' : 'border-gray-200'}`}
+                ${
+                    selected
+                        ? 'relative z-10 border-blue-600 ring-1 ring-blue-600'
+                        : 'border-stone-300'
+                }`}
         >
             <span className={`flex items-center ${compact ? 'gap-2' : 'gap-3'}`}>
                 <img

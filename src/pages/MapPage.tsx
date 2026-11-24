@@ -8,18 +8,17 @@ export default function MapPage() {
     const { selectedNode, selectNode } = useOutletContext<Context>()
 
     return (
-        <div className="h-full">
-            <div className="h-full overflow-y-auto p-4">
-                <div className="flex flex-wrap items-start gap-4">
-                    {nodes.map((node) => (
+        <div className="h-full overflow-y-auto p-4">
+            <div className="flex flex-wrap justify-center gap-8">
+                {nodes.map((node) => (
+                    <div key={node.id} className="grid w-72 max-w-full content-start">
                         <Node
-                            key={node.id}
                             node={node}
                             selected={selectedNode?.id === node.id}
                             onClick={() => selectNode(node)}
                         />
-                    ))}
-                </div>
+                    </div>
+                ))}
             </div>
         </div>
     )
