@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { NavLink, Outlet } from 'react-router'
+import { Outlet } from 'react-router'
 
+import Navbar from '~/components/Navbar'
 import NodeDrawer from '~/components/NodeDrawer'
 import { markdown as markdownFiles } from '~/data/markdown'
 import type { Node } from '~/data/markdown'
@@ -17,29 +18,7 @@ export default function Layout() {
     return (
         <div className="flex h-dvh flex-col overflow-hidden md:flex-row">
             <main className="flex min-h-0 min-w-0 flex-1 flex-col">
-                <header className="flex shrink-0 justify-center p-4">
-                    <nav className="flex rounded-lg border border-gray-200 bg-white p-1">
-                        {[
-                            { to: '/', name: 'Map' },
-                            { to: '/integrations', name: 'Integrations' },
-                            { to: '/flows', name: 'Flows' },
-                        ].map((view) => (
-                            <NavLink
-                                key={view.to}
-                                to={view.to}
-                                end
-                                className={({ isActive }) => `rounded-md px-4 py-2
-                                    ${
-                                        isActive
-                                            ? 'bg-gray-100 text-gray-950'
-                                            : 'text-gray-600 hover:bg-gray-50'
-                                    }`}
-                            >
-                                {view.name}
-                            </NavLink>
-                        ))}
-                    </nav>
-                </header>
+                <Navbar />
                 <div className="relative min-h-0 flex-1">
                     <Outlet
                         context={
