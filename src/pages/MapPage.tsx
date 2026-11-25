@@ -42,7 +42,7 @@ export default function MapPage() {
                             '[--group-color:var(--color-stone-400)]'
                         }`}
                     >
-                        <h2 className={styles.label}>{category}</h2>
+                        <h2 className={`${styles.label} text-gray-700`}>{category}</h2>
                         <div className={styles.nodes}>
                             {categoryNodes.map((node) => (
                                 <div key={node.id} className={styles.node}>
