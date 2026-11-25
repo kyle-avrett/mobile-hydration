@@ -29,7 +29,7 @@ export default function Layout() {
     return (
         <div className="flex h-dvh flex-col overflow-hidden md:flex-row">
             <main className="flex min-h-0 min-w-0 flex-1 flex-col">
-                <Navbar />
+                <Navbar hasSelection={selection !== null} onClear={() => setSelection(null)} />
                 <div className="relative min-h-0 flex-1">
                     <Outlet
                         context={
