@@ -8,7 +8,7 @@ import type { LayoutContext } from '~/layouts/Layout'
 
 import styles from '~/styles/FlowsPage.module.css'
 
-interface FlowBranchProps extends LayoutContext {
+interface FlowBranchProps extends Pick<LayoutContext, 'selectedNode' | 'selectNode'> {
     steps: FlowStep[]
 }
 
@@ -45,20 +45,35 @@ function FlowBranch({ steps, selectedNode, selectNode }: FlowBranchProps) {
 }
 
 export default function FlowsPage() {
-    const { selectedNode, selectNode } = useOutletContext<LayoutContext>()
+    const { selectedNode, selectedFlow, selectNode, selectFlow } =
+        useOutletContext<LayoutContext>()
 
     return (
         <div className="h-full overflow-auto p-4">
             <div className="flex flex-wrap justify-center gap-8">
                 {flows
-                    .filter((flow) => !selectedNode || flow.nodeIds.includes(selectedNode.id))
+                    .filter((flow) =>
+                        selectedFlow
+                            ? flow.id === selectedFlow.id
+                            : !selectedNode || flow.nodeIds.includes(selectedNode.id),
+                    )
                     .map((flow) => (
                         <div key={flow.id} className={styles.flow}>
-                            <h2
-                                className="rounded-lg border-2 border-stone-400 bg-stone-200 py-2 px-4
-                                    font-semibold"
-                            >
-                                {flow.name}
+                            <h2>
+                                <button
+                                    type="button"
+                                    onClick={() => selectFlow(flow)}
+                                    className={`w-full cursor-pointer rounded-lg border-2
+                                        bg-stone-200 py-2 px-4 text-left font-semibold
+                                        ${
+                                            selectedFlow?.id === flow.id
+                                                ? `relative z-10 border-blue-600
+                                                    ring-1 ring-blue-600`
+                                                : 'border-stone-400'
+                                        }`}
+                                >
+                                    {flow.name}
+                                </button>
                             </h2>
                             <FlowBranch
                                 steps={flow.steps}

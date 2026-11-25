@@ -12,6 +12,7 @@ export interface Flow {
     order: number
     steps: FlowStep[]
     nodeIds: string[]
+    markdown: string
 }
 
 const markdownFiles = import.meta.glob<string>('/src/data/flows/*.md', {
@@ -121,6 +122,7 @@ const flows: Flow[] = Object.entries(markdownFiles).map(([path, source]) => {
         order: metadata.order,
         steps: metadata.steps as FlowStep[],
         nodeIds: [...references],
+        markdown: source.slice(match[0].length),
     }
 })
 

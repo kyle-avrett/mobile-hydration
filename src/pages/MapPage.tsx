@@ -5,7 +5,7 @@ import nodes from '~/data/nodes'
 import type { LayoutContext } from '~/layouts/Layout'
 
 export default function MapPage() {
-    const { selectedNode, selectNode } = useOutletContext<LayoutContext>()
+    const { highlightedNodeIds, selectNode } = useOutletContext<LayoutContext>()
 
     return (
         <div className="h-full overflow-y-auto p-4">
@@ -14,7 +14,7 @@ export default function MapPage() {
                     <div key={node.id} className="grid w-72 max-w-full content-start">
                         <Node
                             node={node}
-                            selected={selectedNode?.id === node.id}
+                            selected={highlightedNodeIds.includes(node.id)}
                             onClick={() => selectNode(node)}
                         />
                     </div>
