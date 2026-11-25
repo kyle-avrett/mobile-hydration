@@ -2,6 +2,7 @@
 id: github
 icon: github
 name: GitHub
+category: External
 order: 2
 integrations:
   - website

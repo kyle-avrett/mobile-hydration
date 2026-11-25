@@ -2,6 +2,7 @@
 id: google-ads
 icon: google-ads
 name: Google Ads
+category: External
 order: 5
 integrations:
   - google-tag-manager

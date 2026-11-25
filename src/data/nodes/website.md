@@ -2,6 +2,7 @@
 id: website
 icon: website
 name: Website
+category: Internal
 order: 15
 integrations:
   - automation

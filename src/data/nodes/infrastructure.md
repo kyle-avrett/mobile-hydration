@@ -2,6 +2,7 @@
 id: infrastructure
 icon: coolify
 name: Infrastructure
+category: Internal
 order: 18
 integrations:
   - cloudflare

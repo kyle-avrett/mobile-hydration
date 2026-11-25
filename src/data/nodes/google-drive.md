@@ -2,6 +2,7 @@
 id: google-drive
 icon: google-drive
 name: Google Drive
+category: External
 order: 7
 integrations:
   - website

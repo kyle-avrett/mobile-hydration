@@ -2,6 +2,7 @@
 id: status
 icon: uptime-kuma
 name: Status
+category: Internal
 order: 27
 integrations:
   - automation

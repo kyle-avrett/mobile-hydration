@@ -2,6 +2,7 @@
 id: microsoft-clarity
 icon: microsoft-clarity
 name: Microsoft Clarity
+category: External
 order: 8
 integrations:
   - website

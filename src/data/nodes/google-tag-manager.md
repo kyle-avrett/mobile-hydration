@@ -2,6 +2,7 @@
 id: google-tag-manager
 icon: google-tag-manager
 name: Google Tag Manager
+category: External
 order: 3
 integrations:
   - google-ads

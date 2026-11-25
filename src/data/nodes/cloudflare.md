@@ -2,6 +2,7 @@
 id: cloudflare
 icon: cloudflare
 name: Cloudflare
+category: External
 order: 1
 integrations:
   - infrastructure

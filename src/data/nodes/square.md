@@ -2,6 +2,7 @@
 id: square
 icon: square
 name: Square
+category: External
 order: 13
 integrations: []
 ---

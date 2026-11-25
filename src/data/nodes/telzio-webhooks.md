@@ -2,6 +2,7 @@
 id: telzio-webhooks
 icon: telzio
 name: Telzio Webhooks
+category: External
 order: 10
 integrations: []
 ---

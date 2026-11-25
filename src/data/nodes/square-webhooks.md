@@ -2,6 +2,7 @@
 id: square-webhooks
 icon: square
 name: Square Webhooks
+category: External
 order: 14
 integrations:
   - automation

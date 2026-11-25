@@ -4,12 +4,14 @@ export interface Node {
     id: string
     icon: string
     name: string
+    category?: string
 }
 
 interface Frontmatter {
     id: string
     icon: string
     name: string
+    category?: string | null
     order?: number
     integrations: string[]
 }
@@ -45,6 +47,7 @@ const entries = Object.entries(markdownFiles).map(([path, source]) => {
         typeof metadata.name !== 'string' ||
         !metadata.name.trim() ||
         typeof metadata.icon !== 'string' ||
+        (metadata.category != null && typeof metadata.category !== 'string') ||
         !Array.isArray(metadata.integrations) ||
         !metadata.integrations.every((id) => typeof id === 'string') ||
         (metadata.order !== undefined && !Number.isFinite(metadata.order))
@@ -52,7 +55,7 @@ const entries = Object.entries(markdownFiles).map(([path, source]) => {
         throw new Error(`Invalid node metadata in ${path}`)
     }
 
-    const { id, name, icon, order } = metadata
+    const { id, name, icon, category, order } = metadata
     const iconUrl = icons[`/src/data/icons/${icon}.svg`]
 
     if (!iconUrl) {
@@ -66,7 +69,10 @@ const entries = Object.entries(markdownFiles).map(([path, source]) => {
     markdown[id] = source.slice(match[0].length).replace(/^\r?\n/, '')
     integrations[id] = metadata.integrations
 
-    return { node: { id, name, icon: iconUrl }, order: order ?? Infinity }
+    return {
+        node: { id, name, icon: iconUrl, category: category?.trim() || undefined },
+        order: order ?? Infinity,
+    }
 })
 
 for (const [id, targets] of Object.entries(integrations)) {

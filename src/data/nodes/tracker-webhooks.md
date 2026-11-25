@@ -2,6 +2,7 @@
 id: tracker-webhooks
 icon: grist
 name: Tracker Webhooks
+category: Internal
 order: 31
 integrations: []
 ---

@@ -2,6 +2,7 @@
 id: discord
 icon: discord
 name: Discord
+category: External
 order: 11
 integrations:
   - automation

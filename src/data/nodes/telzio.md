@@ -2,6 +2,7 @@
 id: telzio
 icon: telzio
 name: Telzio
+category: External
 order: 9
 integrations:
   - automation

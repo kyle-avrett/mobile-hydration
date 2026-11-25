@@ -2,6 +2,7 @@
 id: google-cloud
 icon: google-cloud
 name: Google Cloud
+category: External
 order: 6
 integrations:
   - website

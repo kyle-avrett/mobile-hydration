@@ -2,6 +2,7 @@
 id: discord-bot
 icon: discord
 name: Discord Bot
+category: External
 order: 12
 integrations: []
 ---

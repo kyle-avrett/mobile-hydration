@@ -2,6 +2,7 @@
 id: google-analytics
 icon: google-analytics
 name: Google Analytics
+category: External
 order: 4
 integrations: []
 ---

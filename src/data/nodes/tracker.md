@@ -2,6 +2,7 @@
 id: tracker
 icon: grist
 name: Tracker
+category: Internal
 order: 30
 integrations:
   - auth

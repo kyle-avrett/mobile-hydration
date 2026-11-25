@@ -2,6 +2,7 @@
 id: analytics
 icon: umami
 name: Analytics
+category: Internal
 order: 19
 integrations:
   - website

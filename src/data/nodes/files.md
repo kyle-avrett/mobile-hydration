@@ -2,6 +2,7 @@
 id: files
 icon: filebrowser
 name: Files
+category: Internal
 order: 23
 integrations:
   - shop-server

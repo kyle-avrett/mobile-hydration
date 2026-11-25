@@ -2,6 +2,7 @@
 id: links
 icon: shlink
 name: Links
+category: Internal
 order: 25
 integrations: []
 ---

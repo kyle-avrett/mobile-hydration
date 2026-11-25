@@ -2,6 +2,7 @@
 id: system
 icon: beszel
 name: System
+category: Internal
 order: 28
 integrations:
   - automation

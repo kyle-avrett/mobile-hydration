@@ -2,6 +2,7 @@
 id: auth
 icon: authentik
 name: Auth
+category: Internal
 order: 20
 integrations:
   - tracker

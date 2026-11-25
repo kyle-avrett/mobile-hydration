@@ -2,6 +2,7 @@
 id: automation
 icon: n8n
 name: Automation
+category: Internal
 order: 21
 integrations:
   - google-drive
