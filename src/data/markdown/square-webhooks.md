@@ -16,3 +16,10 @@ integrations:
 ## Integrations
 
 - Automation
+
+## Flows
+
+- Payments
+- Subscriptions
+- Invoices
+- Timecards

@@ -16,3 +16,9 @@ integrations:
 ## Integrations
 
 - Automation
+
+## Flows
+
+- Phone Call
+- Text Message
+- Webform Submitted

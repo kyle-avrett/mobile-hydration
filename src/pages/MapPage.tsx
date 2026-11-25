@@ -9,7 +9,7 @@ export default function MapPage() {
 
     return (
         <div className="h-full overflow-y-auto p-4">
-            <div className={`flex flex-wrap gap-8 justify-center`}>
+            <div className={`flex flex-wrap gap-4 justify-center`}>
                 {nodes.map((node) => (
                     <div key={node.id} className="grid w-72 max-w-full content-start">
                         <Node

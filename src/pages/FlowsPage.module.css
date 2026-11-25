@@ -1,0 +1,63 @@
+.flow {
+    width: 22rem;
+    max-width: 100%;
+}
+
+.children {
+    margin-left: 1.5rem;
+}
+
+.step {
+    --step-gap: 1rem;
+
+    position: relative;
+    padding-top: var(--step-gap);
+    padding-left: calc(2rem - 2px);
+    border-left: 2px solid var(--color-stone-300);
+}
+
+.step:has(> .row > .label) {
+    --step-gap: 0.5rem;
+}
+
+.step:last-child {
+    border-left-color: transparent;
+}
+
+.row {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.row::before,
+.step:last-child > .row::after {
+    position: absolute;
+    left: -2rem;
+    width: 2rem;
+    content: '';
+    border-color: var(--color-stone-300);
+}
+
+.row::before {
+    top: calc(50% - 1px);
+    border-top-width: 2px;
+}
+
+.step:last-child > .row::after {
+    top: calc(0px - var(--step-gap));
+    bottom: calc(50% - 1px);
+    border-left-width: 2px;
+    border-bottom-width: 2px;
+    border-bottom-left-radius: var(--radius-lg);
+}
+
+.step:last-child > .row::before {
+    display: none;
+}
+
+.label {
+    font-size: var(--text-sm);
+    margin-left: 6px;
+}

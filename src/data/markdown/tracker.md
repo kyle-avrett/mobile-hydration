@@ -18,3 +18,15 @@ integrations:
 
 - Auth
 - Automation
+
+## Flows
+
+- Rebook
+- Webform Submitted
+- Intake
+- Medical Questionnaire Completed
+- Appointment Done
+- Treatment Form Created
+- Payout
+- Profit Calculated
+- Reminders

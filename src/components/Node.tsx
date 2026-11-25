@@ -13,7 +13,7 @@ export default function Node({ node, selected, onClick, compact = false }: NodeP
             type="button"
             onClick={onClick}
             className={`flex cursor-pointer items-center rounded-lg border-2 bg-white text-left
-                ${compact ? 'p-3 text-sm' : 'p-4'}
+                ${compact ? 'py-2 px-3 text-sm' : 'py-3 px-4'}
                 ${
                     selected
                         ? 'relative z-10 border-blue-600 ring-1 ring-blue-600'

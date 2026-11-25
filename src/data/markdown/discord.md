@@ -18,3 +18,21 @@ integrations:
 
 - Automation
 - Discord Bot
+
+## Flows
+
+- Phone Call
+- Text Message
+- Rebook
+- Webform Submitted
+- Intake
+- Medical Questionnaire Completed
+- Appointment Done
+- Treatment Form Created
+- Payout
+- Profit Calculated
+- Reminders
+- Payments
+- Subscriptions
+- Invoices
+- Timecards

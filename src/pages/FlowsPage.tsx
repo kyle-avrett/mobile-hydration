@@ -1,3 +1,73 @@
+import { useOutletContext } from 'react-router'
+
+import Node from '~/components/Node'
+import flows from '~/data/flows'
+import type { FlowStep } from '~/data/flows'
+import nodes from '~/data/markdown'
+import type { Context } from '~/layouts/Layout'
+
+import styles from './FlowsPage.module.css'
+
+interface FlowBranchProps extends Context {
+    steps: FlowStep[]
+}
+
+const nodesById = Object.fromEntries(nodes.map((node) => [node.id, node]))
+
+function FlowBranch({ steps, selectedNode, selectNode }: FlowBranchProps) {
+    return (
+        <div className={styles.children}>
+            {steps.map((step, index) => (
+                <div key={index} className={styles.step}>
+                    <div className={styles.row}>
+                        {step.node !== undefined ? (
+                            <Node
+                                node={nodesById[step.node]}
+                                selected={selectedNode?.id === step.node}
+                                onClick={() => selectNode(nodesById[step.node!])}
+                                compact
+                            />
+                        ) : (
+                            <span className={`${styles.label} font-medium`}>{step.label}</span>
+                        )}
+                    </div>
+                    {step.children && step.children.length > 0 && (
+                        <FlowBranch
+                            steps={step.children}
+                            selectedNode={selectedNode}
+                            selectNode={selectNode}
+                        />
+                    )}
+                </div>
+            ))}
+        </div>
+    )
+}
+
 export default function FlowsPage() {
-    return null
+    const { selectedNode, selectNode } = useOutletContext<Context>()
+
+    return (
+        <div className="h-full overflow-auto p-4">
+            <div className="flex flex-wrap justify-center gap-8">
+                {flows
+                    .filter((flow) => !selectedNode || flow.nodeIds.includes(selectedNode.id))
+                    .map((flow) => (
+                        <div key={flow.id} className={styles.flow}>
+                            <h2
+                                className="rounded-lg border-2 border-stone-400 bg-stone-200 py-2 px-4
+                                    font-semibold"
+                            >
+                                {flow.name}
+                            </h2>
+                            <FlowBranch
+                                steps={flow.steps}
+                                selectedNode={selectedNode}
+                                selectNode={selectNode}
+                            />
+                        </div>
+                    ))}
+            </div>
+        </div>
+    )
 }
