@@ -1,6 +1,6 @@
 import { parse } from 'yaml'
 
-import nodes from '~/data/markdown'
+import nodes from '~/data/nodes'
 
 export type FlowStep = ({ node: string; label?: never } | { label: string; node?: never }) & {
     children?: FlowStep[]

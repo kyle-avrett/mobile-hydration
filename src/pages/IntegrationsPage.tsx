@@ -1,15 +1,15 @@
 import { useOutletContext } from 'react-router'
 
 import Node from '~/components/Node'
-import nodes, { integrations } from '~/data/markdown'
-import type { Context } from '~/layouts/Layout'
+import nodes, { integrations } from '~/data/nodes'
+import type { LayoutContext } from '~/layouts/Layout'
 
-import styles from './IntegrationsPage.module.css'
+import styles from '~/styles/IntegrationsPage.module.css'
 
 const nodesById = Object.fromEntries(nodes.map((node) => [node.id, node]))
 
 export default function IntegrationsPage() {
-    const { selectedNode, selectNode } = useOutletContext<Context>()
+    const { selectedNode, selectNode } = useOutletContext<LayoutContext>()
 
     return (
         <div className="h-full overflow-y-auto p-4">

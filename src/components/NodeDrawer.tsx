@@ -4,11 +4,11 @@ import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
 import xIcon from '~/assets/x.svg'
-import NodeDrawerResizeHandle from '~/components/NodeDrawerResizeHandle'
+import DragHandle from '~/components/DragHandle'
 
-import styles from './NodeDrawer.module.css'
+import styles from '~/styles/NodeDrawer.module.css'
 
-import type { Node } from '~/data/markdown'
+import type { Node } from '~/data/nodes'
 
 interface NodeDrawerProps {
     node: Node | null
@@ -32,7 +32,7 @@ export default function NodeDrawer({ node, markdown, onClear }: NodeDrawerProps)
                 } as CSSProperties
             }
         >
-            <NodeDrawerResizeHandle onWidthChange={setWidth} onHeightChange={setHeight} />
+            <DragHandle onWidthChange={setWidth} onHeightChange={setHeight} />
             {node ? (
                 <>
                     <div

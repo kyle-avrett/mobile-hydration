@@ -1,11 +1,11 @@
 import { useOutletContext } from 'react-router'
 
 import Node from '~/components/Node'
-import nodes from '~/data/markdown'
-import type { Context } from '~/layouts/Layout'
+import nodes from '~/data/nodes'
+import type { LayoutContext } from '~/layouts/Layout'
 
 export default function MapPage() {
-    const { selectedNode, selectNode } = useOutletContext<Context>()
+    const { selectedNode, selectNode } = useOutletContext<LayoutContext>()
 
     return (
         <div className="h-full overflow-y-auto p-4">

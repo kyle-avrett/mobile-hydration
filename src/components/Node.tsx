@@ -1,4 +1,4 @@
-import type { Node as NodeData } from '~/data/markdown'
+import type { Node as NodeData } from '~/data/nodes'
 
 interface NodeProps {
     node: NodeData

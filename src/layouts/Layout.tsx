@@ -3,10 +3,10 @@ import { Outlet } from 'react-router'
 
 import Navbar from '~/components/Navbar'
 import NodeDrawer from '~/components/NodeDrawer'
-import { markdown as markdownFiles } from '~/data/markdown'
-import type { Node } from '~/data/markdown'
+import { markdown as markdownFiles } from '~/data/nodes'
+import type { Node } from '~/data/nodes'
 
-export interface Context {
+export interface LayoutContext {
     selectedNode: Node | null
     selectNode: (node: Node) => void
 }
@@ -25,7 +25,7 @@ export default function Layout() {
                             {
                                 selectedNode,
                                 selectNode: setSelectedNode,
-                            } satisfies Context
+                            } satisfies LayoutContext
                         }
                     />
                 </div>

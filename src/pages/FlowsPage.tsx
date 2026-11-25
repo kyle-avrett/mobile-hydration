@@ -3,12 +3,12 @@ import { useOutletContext } from 'react-router'
 import Node from '~/components/Node'
 import flows from '~/data/flows'
 import type { FlowStep } from '~/data/flows'
-import nodes from '~/data/markdown'
-import type { Context } from '~/layouts/Layout'
+import nodes from '~/data/nodes'
+import type { LayoutContext } from '~/layouts/Layout'
 
-import styles from './FlowsPage.module.css'
+import styles from '~/styles/FlowsPage.module.css'
 
-interface FlowBranchProps extends Context {
+interface FlowBranchProps extends LayoutContext {
     steps: FlowStep[]
 }
 
@@ -45,7 +45,7 @@ function FlowBranch({ steps, selectedNode, selectNode }: FlowBranchProps) {
 }
 
 export default function FlowsPage() {
-    const { selectedNode, selectNode } = useOutletContext<Context>()
+    const { selectedNode, selectNode } = useOutletContext<LayoutContext>()
 
     return (
         <div className="h-full overflow-auto p-4">

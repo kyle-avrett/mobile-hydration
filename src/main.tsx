@@ -4,9 +4,9 @@ import { BrowserRouter, Route, Routes } from 'react-router'
 
 import '~/main.css'
 import Layout from '~/layouts/Layout'
-import FlowsPage from '~/pages/FlowsPage'
-import IntegrationsPage from '~/pages/IntegrationsPage'
 import MapPage from '~/pages/MapPage'
+import IntegrationsPage from '~/pages/IntegrationsPage'
+import FlowsPage from '~/pages/FlowsPage'
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>

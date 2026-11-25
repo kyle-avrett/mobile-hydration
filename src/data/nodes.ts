@@ -14,7 +14,7 @@ interface Frontmatter {
     integrations: string[]
 }
 
-const markdownFiles = import.meta.glob<string>('/src/data/markdown/*.md', {
+const markdownFiles = import.meta.glob<string>('/src/data/nodes/*.md', {
     query: '?raw',
     import: 'default',
     eager: true,

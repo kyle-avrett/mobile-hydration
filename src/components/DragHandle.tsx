@@ -1,16 +1,13 @@
 import { useRef } from 'react'
 
-import styles from './NodeDrawerResizeHandle.module.css'
+import styles from '~/styles/DragHandle.module.css'
 
-interface NodeDrawerResizeHandleProps {
+interface DragHandleProps {
     onWidthChange: (width: number) => void
     onHeightChange: (height: number) => void
 }
 
-export default function NodeDrawerResizeHandle({
-    onWidthChange,
-    onHeightChange,
-}: NodeDrawerResizeHandleProps) {
+export default function DragHandle({ onWidthChange, onHeightChange }: DragHandleProps) {
     const drag = useRef<{
         pointerId: number
         desktop: boolean
