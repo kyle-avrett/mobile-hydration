@@ -1,4 +1,5 @@
-import { parse } from 'yaml'
+import frontMatter from 'front-matter'
+import { z } from 'zod'
 
 import nodes from '~/data/nodes'
 
@@ -15,6 +16,30 @@ export interface Flow {
     markdown: string
 }
 
+const flowSchema = z.object({
+    id: z.string().refine((value) => value.trim().length > 0),
+    name: z.string().refine((value) => value.trim().length > 0),
+    order: z.number(),
+    steps: z.array(z.unknown()),
+})
+
+const stepSchema: z.ZodType<FlowStep> = z.lazy(() =>
+    z.union([
+        z.object({
+            node: z.string(),
+            label: z.never().optional(),
+            children: z.array(stepSchema).optional(),
+        }),
+        z.object({
+            label: z.string().refine((value) => value.trim().length > 0),
+            node: z.never().optional(),
+            children: z.array(stepSchema).optional(),
+        }),
+    ]),
+)
+
+const stepsSchema = z.object({ steps: z.array(stepSchema) })
+
 const markdownFiles = import.meta.glob<string>('/src/data/flows/*.md', {
     query: '?raw',
     import: 'default',
@@ -25,104 +50,73 @@ const nodeIds = new Set(nodes.map((node) => node.id))
 const flowIds = new Set<string>()
 
 const flows: Flow[] = Object.entries(markdownFiles).map(([path, source]) => {
-    const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
-
-    if (!match) {
-        throw new Error(`Missing frontmatter in ${path}`)
-    }
-
-    let metadata: unknown
-
     try {
-        metadata = parse(match[1])
-    } catch (cause) {
-        throw new Error(`Invalid flow frontmatter in ${path}`, { cause })
-    }
-
-    if (
-        !metadata ||
-        typeof metadata !== 'object' ||
-        !('id' in metadata) ||
-        typeof metadata.id !== 'string' ||
-        !metadata.id.trim() ||
-        !('name' in metadata) ||
-        typeof metadata.name !== 'string' ||
-        !metadata.name.trim() ||
-        !('order' in metadata) ||
-        typeof metadata.order !== 'number' ||
-        !Number.isFinite(metadata.order) ||
-        !('steps' in metadata) ||
-        !Array.isArray(metadata.steps)
-    ) {
-        throw new Error(`Invalid flow metadata in ${path}`)
-    }
-
-    if (flowIds.has(metadata.id)) {
-        throw new Error(`Duplicate flow id "${metadata.id}" in ${path}`)
-    }
-
-    flowIds.add(metadata.id)
-
-    const references = new Set<string>()
-    const pending: { step: unknown; location: string }[] = metadata.steps.map(
-        (step: unknown, index: number) => ({ step, location: `steps[${index}]` }),
-    )
-    const visited = new Set<object>()
-
-    while (pending.length > 0) {
-        const { step, location } = pending.pop()!
-
-        if (!step || typeof step !== 'object' || Array.isArray(step)) {
-            throw new Error(`Invalid flow step at ${location} in ${path}`)
+        if (!frontMatter.test(source)) {
+            throw new Error('Missing frontmatter')
         }
 
-        if (visited.has(step)) {
-            throw new Error(`Repeated or circular YAML reference at ${location} in ${path}`)
+        const { attributes, body } = frontMatter<unknown>(source)
+        const metadata = flowSchema.parse(attributes)
+
+        if (flowIds.has(metadata.id)) {
+            throw new Error(`Duplicate flow id "${metadata.id}"`)
         }
 
-        visited.add(step)
+        flowIds.add(metadata.id)
 
-        if ('node' in step === 'label' in step) {
-            throw new Error(`Expected exactly one of node or label at ${location} in ${path}`)
-        }
+        const references = new Set<string>()
+        const pending = metadata.steps.map((step, index) => ({
+            step,
+            location: `steps[${index}]`,
+        }))
+        const visited = new Set<object>()
 
-        if ('node' in step) {
-            if (typeof step.node !== 'string' || !nodeIds.has(step.node)) {
-                throw new Error(
-                    `Unknown node "${String(step.node)}" at ${location} in ${path}`,
+        while (pending.length > 0) {
+            const { step, location } = pending.pop()!
+
+            if (!step || typeof step !== 'object' || Array.isArray(step)) {
+                throw new Error(`Invalid flow step at ${location}`)
+            }
+
+            if (visited.has(step)) {
+                throw new Error(`Repeated or circular YAML reference at ${location}`)
+            }
+
+            visited.add(step)
+
+            if ('node' in step && typeof step.node === 'string') {
+                if (!nodeIds.has(step.node)) {
+                    throw new Error(`Unknown node "${step.node}" at ${location}`)
+                }
+
+                references.add(step.node)
+            }
+
+            if ('children' in step && Array.isArray(step.children)) {
+                pending.push(
+                    ...step.children.map((child: unknown, index: number) => ({
+                        step: child,
+                        location: `${location}.children[${index}]`,
+                    })),
                 )
             }
-
-            references.add(step.node)
-        } else if (
-            !('label' in step) ||
-            typeof step.label !== 'string' ||
-            !step.label.trim()
-        ) {
-            throw new Error(`Invalid label at ${location} in ${path}`)
         }
 
-        if ('children' in step) {
-            if (!Array.isArray(step.children)) {
-                throw new Error(`Invalid children at ${location} in ${path}`)
-            }
+        const { steps } = stepsSchema.parse(metadata)
 
-            pending.push(
-                ...step.children.map((child: unknown, index: number) => ({
-                    step: child,
-                    location: `${location}.children[${index}]`,
-                })),
-            )
+        return {
+            id: metadata.id,
+            name: metadata.name,
+            order: metadata.order,
+            steps,
+            nodeIds: [...references],
+            markdown: body,
         }
-    }
-
-    return {
-        id: metadata.id,
-        name: metadata.name,
-        order: metadata.order,
-        steps: metadata.steps as FlowStep[],
-        nodeIds: [...references],
-        markdown: source.slice(match[0].length),
+    } catch (cause) {
+        throw new Error(
+            `Invalid flow in ${path}: ${cause instanceof Error ? cause.message : String(cause)}`,
+            { cause },
+        )
     }
 })
 

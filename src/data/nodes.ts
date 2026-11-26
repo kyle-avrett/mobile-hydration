@@ -1,20 +1,23 @@
-import { parse } from 'yaml'
+import frontMatter from 'front-matter'
+import { z } from 'zod'
 
 export interface Node {
     id: string
     icon: string
     name: string
     category?: string
+    integrationIds: string[]
+    markdown: string
 }
 
-interface Frontmatter {
-    id: string
-    icon: string
-    name: string
-    category?: string | null
-    order?: number
-    integrations: string[]
-}
+const nodeSchema = z.object({
+    id: z.string().refine((value) => value.trim().length > 0),
+    icon: z.string(),
+    name: z.string().refine((value) => value.trim().length > 0),
+    category: z.string().nullish(),
+    order: z.number().optional(),
+    integrations: z.array(z.string()),
+})
 
 const markdownFiles = import.meta.glob<string>('/src/data/nodes/*.md', {
     query: '?raw',
@@ -28,57 +31,52 @@ const icons = import.meta.glob<string>('/src/data/icons/*.svg', {
     eager: true,
 })
 
-export const markdown: Record<string, string> = {}
-export const integrations: Record<string, string[]> = {}
+const nodeIds = new Set<string>()
 
 const entries = Object.entries(markdownFiles).map(([path, source]) => {
-    const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
+    try {
+        if (!frontMatter.test(source)) {
+            throw new Error('Missing frontmatter')
+        }
 
-    if (!match) {
-        throw new Error(`Missing frontmatter in ${path}`)
-    }
+        const { attributes, body } = frontMatter<unknown>(source)
+        const { id, name, icon, category, order, integrations } = nodeSchema.parse(attributes)
+        const iconUrl = icons[`/src/data/icons/${icon}.svg`]
 
-    const metadata = parse(match[1]) as Frontmatter | null
+        if (!iconUrl) {
+            throw new Error(`Unknown icon "${icon}"`)
+        }
 
-    if (
-        !metadata ||
-        typeof metadata.id !== 'string' ||
-        !metadata.id.trim() ||
-        typeof metadata.name !== 'string' ||
-        !metadata.name.trim() ||
-        typeof metadata.icon !== 'string' ||
-        (metadata.category != null && typeof metadata.category !== 'string') ||
-        !Array.isArray(metadata.integrations) ||
-        !metadata.integrations.every((id) => typeof id === 'string') ||
-        (metadata.order !== undefined && !Number.isFinite(metadata.order))
-    ) {
-        throw new Error(`Invalid node metadata in ${path}`)
-    }
+        if (nodeIds.has(id)) {
+            throw new Error(`Duplicate node id "${id}"`)
+        }
 
-    const { id, name, icon, category, order } = metadata
-    const iconUrl = icons[`/src/data/icons/${icon}.svg`]
+        nodeIds.add(id)
 
-    if (!iconUrl) {
-        throw new Error(`Unknown icon "${icon}" in ${path}`)
-    }
-
-    if (Object.hasOwn(markdown, id)) {
-        throw new Error(`Duplicate node id "${id}" in ${path}`)
-    }
-
-    markdown[id] = source.slice(match[0].length).replace(/^\r?\n/, '')
-    integrations[id] = metadata.integrations
-
-    return {
-        node: { id, name, icon: iconUrl, category: category?.trim() || undefined },
-        order: order ?? Infinity,
+        return {
+            node: {
+                id,
+                name,
+                icon: iconUrl,
+                category: category?.trim() || undefined,
+                integrationIds: integrations,
+                markdown: body,
+            } satisfies Node,
+            order: order ?? Infinity,
+            path,
+        }
+    } catch (cause) {
+        throw new Error(
+            `Invalid node in ${path}: ${cause instanceof Error ? cause.message : String(cause)}`,
+            { cause },
+        )
     }
 })
 
-for (const [id, targets] of Object.entries(integrations)) {
-    for (const target of targets) {
-        if (!Object.hasOwn(markdown, target)) {
-            throw new Error(`Unknown integration "${target}" for node "${id}"`)
+for (const { node, path } of entries) {
+    for (const target of node.integrationIds) {
+        if (!nodeIds.has(target)) {
+            throw new Error(`Unknown integration "${target}" for node "${node.id}" in ${path}`)
         }
     }
 }

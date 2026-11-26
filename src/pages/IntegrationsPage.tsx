@@ -1,7 +1,7 @@
 import { useOutletContext } from 'react-router'
 
 import Node from '~/components/Node'
-import nodes, { integrations } from '~/data/nodes'
+import nodes from '~/data/nodes'
 import type { LayoutContext } from '~/layouts/Layout'
 
 import styles from '~/styles/IntegrationsPage.module.css'
@@ -25,10 +25,10 @@ export default function IntegrationsPage() {
                             ? selectedFlow.nodeIds.includes(node.id)
                             : !selectedNode ||
                               node.id === selectedNode.id ||
-                              integrations[node.id].includes(selectedNode.id),
+                              node.integrationIds.includes(selectedNode.id),
                     )
                     .map((node) => {
-                        const children = integrations[node.id]
+                        const children = node.integrationIds
 
                         return (
                             <div key={node.id} className="grid w-72 max-w-full content-start">

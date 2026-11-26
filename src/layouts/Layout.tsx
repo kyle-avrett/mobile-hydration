@@ -4,7 +4,6 @@ import { Outlet } from 'react-router'
 import Navbar from '~/components/Navbar'
 import NodeDrawer from '~/components/NodeDrawer'
 import type { Flow } from '~/data/flows'
-import { markdown as markdownFiles } from '~/data/nodes'
 import type { Node } from '~/data/nodes'
 
 type Selection = { type: 'node'; node: Node } | { type: 'flow'; flow: Flow } | null
@@ -23,8 +22,7 @@ export default function Layout() {
     const selectedFlow = selection?.type === 'flow' ? selection.flow : null
     const selectedItem = selectedNode ?? selectedFlow
     const highlightedNodeIds = selectedFlow?.nodeIds ?? (selectedNode ? [selectedNode.id] : [])
-    const markdown =
-        selectedFlow?.markdown ?? (selectedNode ? markdownFiles[selectedNode.id] : undefined)
+    const markdown = selectedItem?.markdown
 
     return (
         <div className="flex h-dvh flex-col overflow-hidden md:flex-row">
