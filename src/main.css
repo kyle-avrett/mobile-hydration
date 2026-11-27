@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@plugin '@tailwindcss/typography';
+
 body {
     background-color: #fafafa;
     background-image: url('./assets/grid.svg');

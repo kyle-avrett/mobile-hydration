@@ -51,8 +51,25 @@ export default function NodeDrawer({ item, contentKey, markdown, onClear }: Node
                     </div>
                     <div key={contentKey} className="min-h-0 flex-1 overflow-y-auto p-4">
                         {markdown?.trim() ? (
-                            <div className={styles.markdownContent}>
-                                <Markdown remarkPlugins={[remarkGfm]} skipHtml>
+                            <div
+                                className="prose prose-stone max-w-none wrap-anywhere
+                                    prose-headings:font-semibold prose-headings:leading-snug
+                                    prose-h1:text-2xl prose-h2:text-xl prose-h2:mb-2 prose-h3:text-lg
+                                    prose-li:my-0 [--tw-prose-bullets:var(--color-stone-700)]
+                                    prose-a:text-blue-700 prose-pre:overflow-x-auto
+                                    prose-table:block prose-table:overflow-x-auto
+                                    [&_input[type=checkbox]]:mr-2"
+                            >
+                                <Markdown
+                                    remarkPlugins={[remarkGfm]}
+                                    components={{
+                                        h1: ({ children, node }) =>
+                                            node?.position?.start.line === 1 &&
+                                            children === item.name ? null : (
+                                                <h1>{children}</h1>
+                                            ),
+                                    }}
+                                >
                                     {markdown}
                                 </Markdown>
                             </div>
