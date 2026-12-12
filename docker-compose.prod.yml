@@ -1,0 +1,5 @@
+services:
+    app:
+        image: ghcr.io/kyle-avrett/mobile-hydration:latest
+        restart: always
+        pull_policy: always
